@@ -1,0 +1,11 @@
+# Compiled binaries (root level only)
+/hostedtest
+/localtest
+/webhook-listen
+
+# Runtime files
+hostedtest.env
+*.log
+test_pingclaw.db
+test_pingclaw.db-wal
+test_pingclaw.db-shm
