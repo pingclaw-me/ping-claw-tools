@@ -1,4 +1,4 @@
-# webhook-listen
+# pingclaw-webhook-listen
 
 A minimal HTTP server that prints every incoming POST to stdout. Works as a receiver for both PingClaw webhooks and OpenClaw gateway hooks — it accepts any POST on any path and pretty-prints the JSON body.
 
@@ -8,7 +8,7 @@ A minimal HTTP server that prints every incoming POST to stdout. Works as a rece
 cd pingclaw-tools
 
 # Terminal 1 — start the listener
-go run ./cmd/webhook-listen
+go run ./cmd/pingclaw-webhook-listen
 
 # Terminal 2 — expose it via ngrok
 ngrok http 19877
@@ -77,7 +77,7 @@ Waiting for POSTs...
 ## Testing webhooks
 
 ```bash
-go run ./cmd/webhook-listen
+go run ./cmd/pingclaw-webhook-listen
 ngrok http 19877
 
 export PINGCLAW_TOKEN=ak_your_key
@@ -90,7 +90,7 @@ curl -X PUT https://pingclaw.me/pingclaw/webhook \
 ## Testing OpenClaw gateway hooks
 
 ```bash
-go run ./cmd/webhook-listen
+go run ./cmd/pingclaw-webhook-listen
 ngrok http 19877
 
 export PINGCLAW_TOKEN=ak_your_key

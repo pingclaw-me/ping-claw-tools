@@ -1,4 +1,4 @@
-# localtest
+# pingclaw-localtest
 
 Interactive end-to-end test for a PingClaw server running in `--local` mode (SQLite, no Redis, no social auth). Starts the server, walks you through connecting the iOS or Android app, and verifies every API, database, webhook, and OpenClaw interaction.
 
@@ -6,7 +6,7 @@ Interactive end-to-end test for a PingClaw server running in `--local` mode (SQL
 
 ```bash
 cd pingclaw-tools
-go run ./cmd/localtest
+go run ./cmd/pingclaw-localtest
 ```
 
 The tool handles everything: it cleans up any old database, starts the server on port 19876, prints a pairing token, and prompts you at each step.

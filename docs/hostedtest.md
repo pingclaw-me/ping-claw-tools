@@ -1,4 +1,4 @@
-# hostedtest
+# pingclaw-hostedtest
 
 Interactive end-to-end test for a PingClaw server running on pingclaw.me (or any hosted deployment). Tests against the live production stack: PostgreSQL, Redis, Apple/Google OAuth. Unlike localtest, this does **not** start or manage the server.
 
@@ -8,10 +8,10 @@ Interactive end-to-end test for a PingClaw server running on pingclaw.me (or any
 cd pingclaw-tools
 
 # First time — interactive setup wizard
-go run ./cmd/hostedtest --setup
+go run ./cmd/pingclaw-hostedtest --setup
 
 # Run the tests
-go run ./cmd/hostedtest
+go run ./cmd/pingclaw-hostedtest
 ```
 
 The `--setup` wizard creates a `hostedtest.env` file with your configuration. The test loads it automatically on subsequent runs.
@@ -38,7 +38,7 @@ The `--setup` wizard creates a `hostedtest.env` file with your configuration. Th
 ### Setup wizard
 
 ```bash
-go run ./cmd/hostedtest --setup
+go run ./cmd/pingclaw-hostedtest --setup
 ```
 
 Prompts for each variable, shows your public IP (for adding to database trusted sources), and writes `hostedtest.env`. The env file is loaded automatically — no need to source it.
@@ -86,7 +86,7 @@ ngrok http 19877
 
 # Terminal 2
 export PINGCLAW_TUNNEL_URL=https://xxxx.ngrok-free.app
-go run ./cmd/hostedtest
+go run ./cmd/pingclaw-hostedtest
 ```
 
 The test starts a combined HTTP server that handles both webhook deliveries (`POST /location`) and OpenClaw hooks (`POST /hooks/pingclaw`) on the same port, so only one tunnel is needed.
