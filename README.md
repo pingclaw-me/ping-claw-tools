@@ -8,14 +8,14 @@ Development and testing tools for [PingClaw](https://pingclaw.me). These are sta
 |------|-------------|-----|
 | **pingclaw-localtest** | Interactive E2E test suite for a PingClaw server in `--local` mode. Starts the server, pairs the app, and verifies every endpoint. | [docs/localtest.md](docs/localtest.md) |
 | **pingclaw-hostedtest** | Interactive E2E test suite for a hosted PingClaw deployment (pingclaw.me). Tests against the live production stack. | [docs/hostedtest.md](docs/hostedtest.md) |
-| **pingclaw-webhook-listen** | Prints every incoming POST to stdout. Works as a receiver for both PingClaw webhooks and OpenClaw gateway hooks. | [docs/webhook-listen.md](docs/webhook-listen.md) |
+| **pingclaw-listen** | Prints every incoming POST to stdout. Works as a receiver for both PingClaw webhooks and OpenClaw gateway hooks. | [docs/webhook-listen.md](docs/webhook-listen.md) |
 
 ## Install
 
 ```bash
 go install github.com/pingclaw-me/pingclaw-tools/cmd/pingclaw-localtest@latest
 go install github.com/pingclaw-me/pingclaw-tools/cmd/pingclaw-hostedtest@latest
-go install github.com/pingclaw-me/pingclaw-tools/cmd/pingclaw-webhook-listen@latest
+go install github.com/pingclaw-me/pingclaw-tools/cmd/pingclaw-listen@latest
 ```
 
 Or run from source:
@@ -23,7 +23,7 @@ Or run from source:
 ```bash
 git clone https://github.com/pingclaw-me/pingclaw-tools
 cd pingclaw-tools
-go run ./cmd/pingclaw-webhook-listen
+go run ./cmd/pingclaw-listen
 ```
 
 ## Common workflows
@@ -32,7 +32,7 @@ go run ./cmd/pingclaw-webhook-listen
 
 ```bash
 # Terminal 1
-go run ./cmd/pingclaw-webhook-listen
+go run ./cmd/pingclaw-listen
 
 # Terminal 2
 ngrok http 19877
@@ -49,7 +49,7 @@ curl -X PUT https://pingclaw.me/pingclaw/webhook \
 
 ```bash
 # Terminal 1
-go run ./cmd/pingclaw-webhook-listen
+go run ./cmd/pingclaw-listen
 
 # Terminal 2
 ngrok http 19877

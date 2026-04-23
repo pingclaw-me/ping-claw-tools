@@ -1,7 +1,7 @@
 # Compiled binaries (root level only)
 /pingclaw-hostedtest
 /pingclaw-localtest
-/pingclaw-webhook-listen
+/pingclaw-listen
 
 # Runtime files
 hostedtest.env
